@@ -1,0 +1,51 @@
+<section id="about" class="px-6 py-20 sm:px-12">
+  <div class="reveal">
+    <h2 class="section-title">About</h2>
+    <p class="section-lead">{{ profile.summary }}</p>
+  </div>
+
+  <div class="mt-12 grid gap-10 lg:grid-cols-[18rem_1fr]">
+    <div class="reveal">
+      {% if profile.photo %}
+        <img src="{{ profile.photo.url }}" alt="{{ profile.full_name }}" class="aspect-square w-full rounded-3xl object-cover shadow-xl">
+      {% else %}
+        <div class="grid aspect-square w-full place-items-center rounded-3xl bg-gradient-to-br from-sky-400 via-fuchsia-500 to-amber-400 font-display text-7xl font-extrabold text-white shadow-xl">
+          {{ profile.initials }}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="reveal">
+      <h3 class="font-display text-2xl font-bold text-slate-900 dark:text-white">{{ profile.title }}</h3>
+      <div class="mt-4 space-y-4">
+        {% for paragraph in profile.about_paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+      </div>
+
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+        {% if profile.location %}<li class="flex items-center gap-2"><i class="bi bi-geo-alt text-sky-500"></i><strong class="text-slate-900 dark:text-white">Location:</strong> {{ profile.location }}</li>{% endif %}
+        {% if profile.email %}<li class="flex items-center gap-2"><i class="bi bi-envelope text-sky-500"></i><strong class="text-slate-900 dark:text-white">Email:</strong> <a class="hover:text-sky-600" href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>{% endif %}
+        {% if profile.phone %}<li class="flex items-center gap-2"><i class="bi bi-telephone text-sky-500"></i><strong class="text-slate-900 dark:text-white">Phone:</strong> {{ profile.phone }}</li>{% endif %}
+        {% if languages %}<li class="flex items-center gap-2"><i class="bi bi-translate text-sky-500"></i><strong class="text-slate-900 dark:text-white">Languages:</strong> {% for l in languages %}{{ l.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</li>{% endif %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div class="card reveal text-center">
+      <p class="font-display text-4xl font-extrabold text-sky-500">{{ profile.years_experience }}+</p>
+      <p class="mt-1 text-sm">Years of experience</p>
+    </div>
+    <div class="card reveal text-center">
+      <p class="font-display text-4xl font-extrabold text-fuchsia-500">{{ work|length }}</p>
+      <p class="mt-1 text-sm">Companies</p>
+    </div>
+    <div class="card reveal text-center">
+      <p class="font-display text-4xl font-extrabold text-amber-500">{{ skill_categories|length }}</p>
+      <p class="mt-1 text-sm">Skill areas</p>
+    </div>
+    <div class="card reveal text-center">
+      <p class="font-display text-4xl font-extrabold text-emerald-500">{{ projects|length }}</p>
+      <p class="mt-1 text-sm">Personal projects</p>
+    </div>
+  </div>
+</section>

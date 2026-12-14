@@ -1,0 +1,13 @@
+.venv/
+**/__pycache__/
+*.pyc
+.env
+.env.*
+data/
+media/
+staticfiles/
+.django_tailwind_cli/
+assets/css/tailwind.css
+.git/
+compose.yml
+DEPLOY.md

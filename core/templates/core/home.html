@@ -1,0 +1,28 @@
+{% extends "core/base.html" %}
+
+{% block body %}
+{% if not profile %}
+  <main class="grid min-h-screen place-items-center p-8 text-center">
+    <div>
+      <h1 class="section-title">No profile yet</h1>
+      <p class="section-lead">Run <code>python manage.py load_cv</code> or add a Profile in the <a class="text-sky-600 underline" href="/admin/">admin</a>.</p>
+    </div>
+  </main>
+{% else %}
+  {% include "core/partials/sidebar.html" %}
+
+  <main class="lg:ml-72">
+    {% include "core/partials/hero.html" %}
+    {% include "core/partials/about.html" %}
+    {% include "core/partials/resume.html" %}
+    {% include "core/partials/skills.html" %}
+    {% include "core/partials/experience.html" %}
+    {% include "core/partials/education.html" %}
+    {% include "core/partials/contact.html" %}
+
+    <footer class="border-t border-slate-200 px-6 py-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
+      © {% now "Y" %} {{ profile.full_name }}. Built with Django &amp; Tailwind CSS, self-hosted with Docker.
+    </footer>
+  </main>
+{% endif %}
+{% endblock %}

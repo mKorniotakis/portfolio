@@ -1,0 +1,34 @@
+services:
+  web:
+    build: .
+    image: portfolio-web:latest
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - db_data:/data # SQLite database
+      - media:/media # uploaded photo and CV
+    expose:
+      - "8000"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp" # HTTP/3
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN}
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro,z # z = SELinux label (RHEL)
+      - media:/srv/media:ro
+      - caddy_data:/data # certificates
+      - caddy_config:/config
+
+volumes:
+  db_data:
+  media:
+  caddy_data:
+  caddy_config:

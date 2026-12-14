@@ -1,0 +1,21 @@
+{% load static tailwind_cli %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ profile.full_name|default:"Portfolio" }}{% if profile %} – {{ profile.title }}{% endif %}{% endblock %}</title>
+  <meta name="description" content="{{ profile.summary|default:''|truncatechars:160 }}">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  {# Apply the saved theme before the page paints, to avoid a flash. Default is light. #}
+  <script>
+    if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+  </script>
+  {% tailwind_css %}
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
+</head>
+<body class="bg-white font-sans text-slate-700 antialiased dark:bg-slate-900 dark:text-slate-300">
+  {% block body %}{% endblock %}
+  <script src="{% static 'js/site.js' %}" defer></script>
+</body>
+</html>

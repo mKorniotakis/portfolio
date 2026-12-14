@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/
+media/
+staticfiles/
+.django_tailwind_cli/
+assets/css/tailwind.css
+
+# Personal CV (upload via the admin instead)
+*.pdf

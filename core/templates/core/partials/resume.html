@@ -1,0 +1,66 @@
+<section id="resume" class="bg-slate-50 px-6 py-20 sm:px-12 dark:bg-slate-950/40">
+  <div class="reveal flex flex-wrap items-end justify-between gap-6">
+    <div>
+      <h2 class="section-title">Resume</h2>
+      <p class="section-lead">A summary of my profile. Full details are in the downloadable CV.</p>
+    </div>
+    {% if profile.cv_file %}
+      <a href="{% url 'download_cv' %}" class="btn-primary"><i class="bi bi-file-earmark-pdf"></i>Download CV (PDF)</a>
+    {% endif %}
+  </div>
+
+  <div class="mt-12 grid gap-6 lg:grid-cols-2">
+    <article class="card reveal border-l-4 !border-l-sky-500">
+      <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">{{ profile.full_name }}</h3>
+      <p class="mt-1 text-sm font-medium text-sky-600 dark:text-sky-400">{{ profile.title }}</p>
+      <p class="mt-4">{{ profile.summary }}</p>
+      <ul class="mt-4 space-y-1 text-sm">
+        {% if profile.location %}<li><i class="bi bi-geo-alt mr-2 text-sky-500"></i>{{ profile.location }}</li>{% endif %}
+        {% if profile.email %}<li><i class="bi bi-envelope mr-2 text-sky-500"></i>{{ profile.email }}</li>{% endif %}
+      </ul>
+    </article>
+
+    <div class="grid gap-6">
+      {% if work %}
+        <article class="card reveal">
+          <h3 class="flex items-center gap-2 font-display text-lg font-bold text-slate-900 dark:text-white"><i class="bi bi-briefcase text-fuchsia-500"></i>Current role</h3>
+          {% with current=work.0 %}
+            <p class="mt-3 font-semibold text-slate-900 dark:text-white">{{ current.role }}</p>
+            <p class="text-sm">{{ current.organization }} · {{ current.period }}</p>
+          {% endwith %}
+          <a href="#experience" class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-sky-600 hover:underline dark:text-sky-400">All experience <i class="bi bi-arrow-right"></i></a>
+        </article>
+      {% endif %}
+      {% if languages %}
+        <article class="card reveal">
+          <h3 class="flex items-center gap-2 font-display text-lg font-bold text-slate-900 dark:text-white"><i class="bi bi-translate text-amber-500"></i>Languages</h3>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {% for l in languages %}<li class="chip">{{ l.name }} · {{ l.level }}</li>{% endfor %}
+          </ul>
+        </article>
+      {% endif %}
+      {% if profile.military_service %}
+        <article class="card reveal">
+          <h3 class="flex items-center gap-2 font-display text-lg font-bold text-slate-900 dark:text-white"><i class="bi bi-shield-check text-emerald-500"></i>Military service</h3>
+          <p class="mt-3 text-sm">{{ profile.military_service }}</p>
+        </article>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if projects %}
+    <h3 class="reveal mt-14 font-display text-2xl font-bold text-slate-900 dark:text-white">Projects</h3>
+    <div class="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      {% for project in projects %}
+        <article class="card card-hover reveal flex flex-col">
+          <div class="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-sky-500 to-fuchsia-500 text-xl text-white"><i class="bi bi-rocket-takeoff"></i></div>
+          <h4 class="mt-4 font-display text-lg font-bold text-slate-900 dark:text-white">{{ project.name }}</h4>
+          <p class="mt-2 flex-1 text-sm">{{ project.description }}</p>
+          {% if project.url %}
+            <a href="{{ project.url }}" target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-sky-600 hover:underline dark:text-sky-400">View project <i class="bi bi-box-arrow-up-right"></i></a>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>

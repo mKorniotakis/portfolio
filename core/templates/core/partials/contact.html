@@ -1,0 +1,61 @@
+<section id="contact" class="bg-slate-50 px-6 py-20 sm:px-12 dark:bg-slate-950/40">
+  <div class="reveal">
+    <h2 class="section-title">Contact</h2>
+    <p class="section-lead">Have a question or an opportunity? Send me a message.</p>
+  </div>
+
+  <div class="mt-12 grid gap-8 lg:grid-cols-[2fr_3fr]">
+    <div class="card reveal space-y-6">
+      {% if profile.location %}
+        <div class="flex gap-4">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-sky-100 text-xl text-sky-600 dark:bg-sky-400/15 dark:text-sky-300"><i class="bi bi-geo-alt"></i></span>
+          <div><h3 class="font-semibold text-slate-900 dark:text-white">Location</h3><p class="text-sm">{{ profile.location }}</p></div>
+        </div>
+      {% endif %}
+      {% if profile.email %}
+        <div class="flex gap-4">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-fuchsia-100 text-xl text-fuchsia-600 dark:bg-fuchsia-400/15 dark:text-fuchsia-300"><i class="bi bi-envelope"></i></span>
+          <div><h3 class="font-semibold text-slate-900 dark:text-white">Email</h3><a class="text-sm break-all hover:text-sky-600" href="mailto:{{ profile.email }}">{{ profile.email }}</a></div>
+        </div>
+      {% endif %}
+      {% if profile.linkedin_url %}
+        <div class="flex gap-4">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-amber-100 text-xl text-amber-600 dark:bg-amber-400/15 dark:text-amber-300"><i class="bi bi-linkedin"></i></span>
+          <div><h3 class="font-semibold text-slate-900 dark:text-white">LinkedIn</h3><a class="text-sm hover:text-sky-600" href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">View profile</a></div>
+        </div>
+      {% endif %}
+      {% if profile.github_url %}
+        <div class="flex gap-4">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-emerald-100 text-xl text-emerald-600 dark:bg-emerald-400/15 dark:text-emerald-300"><i class="bi bi-github"></i></span>
+          <div><h3 class="font-semibold text-slate-900 dark:text-white">GitHub</h3><a class="text-sm hover:text-sky-600" href="{{ profile.github_url }}" target="_blank" rel="noopener">{{ profile.github_url|cut:"https://" }}</a></div>
+        </div>
+      {% endif %}
+    </div>
+
+    <form method="post" action="/#contact" class="card reveal relative space-y-5" novalidate>
+      {% csrf_token %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="flex items-center gap-2 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/30" role="status">
+            <i class="bi bi-check-circle-fill"></i>{{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+      {% if form.errors %}
+        <div class="rounded-xl bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 ring-1 ring-rose-200 dark:bg-rose-400/10 dark:text-rose-300 dark:ring-rose-400/30" role="alert">
+          Please correct the fields below.
+        </div>
+      {% endif %}
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div class="field">{{ form.name.label_tag }}{{ form.name }}{{ form.name.errors }}</div>
+        <div class="field">{{ form.email.label_tag }}{{ form.email }}{{ form.email.errors }}</div>
+      </div>
+      <div class="field">{{ form.subject.label_tag }}{{ form.subject }}{{ form.subject.errors }}</div>
+      <div class="field">{{ form.message.label_tag }}{{ form.message }}{{ form.message.errors }}</div>
+      <div class="absolute -left-[9999px]" aria-hidden="true">{{ form.website.label_tag }}{{ form.website }}</div>
+
+      <button type="submit" class="btn-primary w-full sm:w-auto"><i class="bi bi-send"></i>Send message</button>
+    </form>
+  </div>
+</section>

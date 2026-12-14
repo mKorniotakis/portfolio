@@ -1,0 +1,27 @@
+<section id="experience" class="bg-slate-50 px-6 py-20 sm:px-12 dark:bg-slate-950/40">
+  <div class="reveal">
+    <h2 class="section-title">Experience</h2>
+    <p class="section-lead">Where I have worked and what I did there.</p>
+  </div>
+
+  <div class="mt-12 grid gap-12 xl:grid-cols-[3fr_2fr]">
+    <div>
+      <h3 class="reveal mb-6 flex items-center gap-2 font-display text-xl font-bold text-slate-900 dark:text-white"><i class="bi bi-briefcase text-sky-500"></i>Professional experience</h3>
+      <ol class="timeline ml-2.5">
+        {% for item in work %}
+          {% include "core/partials/timeline_item.html" with item=item heading=item.role subheading=item.organization %}
+        {% endfor %}
+      </ol>
+    </div>
+    {% if research %}
+      <div>
+        <h3 class="reveal mb-6 flex items-center gap-2 font-display text-xl font-bold text-slate-900 dark:text-white"><i class="bi bi-lightbulb text-amber-500"></i>Research &amp; training</h3>
+        <ol class="timeline ml-2.5">
+          {% for item in research %}
+            {% include "core/partials/timeline_item.html" with item=item heading=item.role subheading=item.organization %}
+          {% endfor %}
+        </ol>
+      </div>
+    {% endif %}
+  </div>
+</section>

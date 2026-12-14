@@ -1,0 +1,23 @@
+<section id="skills" class="px-6 py-20 sm:px-12">
+  <div class="reveal">
+    <h2 class="section-title">Skills</h2>
+    <p class="section-lead">The tools and technologies I use day to day.</p>
+  </div>
+
+  <div class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+    {% for category in skill_categories %}
+      <article class="card card-hover reveal">
+        <div class="flex items-center gap-3">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-xl text-white
+            {% cycle 'bg-sky-500' 'bg-fuchsia-500' 'bg-amber-500' 'bg-emerald-500' %}">
+            <i class="bi bi-{{ category.icon|default:'stars' }}"></i>
+          </span>
+          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">{{ category.name }}</h3>
+        </div>
+        <ul class="mt-5 flex flex-wrap gap-2">
+          {% for skill in category.skills.all %}<li class="chip">{{ skill.name }}</li>{% endfor %}
+        </ul>
+      </article>
+    {% endfor %}
+  </div>
+</section>
